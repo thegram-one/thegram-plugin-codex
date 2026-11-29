@@ -1,11 +1,11 @@
 {
   "source": {
-    "archive": "thegram-cloud-5.1.0.zip",
-    "sha256": "1aceed76161da0538f251572d8b16e6f66577520aac26cb81b760b361b1a9ad4",
-    "version": "5.1.0",
+    "archive": "thegram-cloud-5.2.0.zip",
+    "sha256": "1cd4db325333066060993d1ebf8f59b3b2a41377ceb5568fcb8e553074a5e852",
+    "version": "5.2.0",
     "path": "skills/thegram-cloud"
   },
   "files": {
-    "SKILL.md": "d7f3b85805a9e6ff58d89f8bf947ea93c83f4c539a34c738d244fe63fa1b488c"
+    "SKILL.md": "92a955e9cefdb7100b8b2430408ebc869391fbf24b81e816619c804e70a0b92d"
   }
 }

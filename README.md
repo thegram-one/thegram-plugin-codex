@@ -2,7 +2,7 @@
 
 Thegram is the AI knowledge base for enterprise AX: it turns scattered documents and decisions into linked goals, decisions, requirements, evidence and sources that people, Thegram AI, ChatGPT and Codex read as one record. Every answer can end with the documents it rests on, and every change is kept as history. This plugin pairs the Thegram remote MCP connector with one skill: ask Codex or ChatGPT to find an earlier decision, list the open risks of a project, count records exactly, or remember what you tell it to keep.
 
-Version 5.1.0 keeps the four MCP tools and existing connection settings. The optional skill routes requests to the connected server. When its schemas advertise `@guide/types`, `@guide/body` or `@guide/edit`, read only the topic needed. Earlier four-tool servers work without these references. No additional access or sign-in is required for an existing connection.
+Version 5.2.0 keeps the four MCP tools and existing connection settings. The optional skill routes requests to the connected server and, in project documents, closes the goals, requirements and risks its work resolves, with linked evidence. When its schemas advertise `@guide/types`, `@guide/body` or `@guide/edit`, read only the topic needed. Earlier four-tool servers work without these references. No additional access or sign-in is required for an existing connection.
 
 ## One plugin per host
 
@@ -64,12 +64,12 @@ No local MCP command, lifecycle hook or automatic package installation is declar
 
 ## Shared workflow provenance
 
-The skill is written in the shared skill source (`thegram-skill`, `skills/thegram-cloud/SKILL.md`) and enters this repository only through the validated public `thegram-cloud-5.1.0.zip` release snapshot. `skill-source.lock.json` records that archive's SHA256, version, source path and the exact SHA256 of each imported file. The Claude and API plugin repositories carry the same file byte for byte; after an import, copy `skills/thegram-cloud/SKILL.md` into both and compare it with the hash in the lock.
+The skill is written in the shared skill source (`thegram-skill`, `skills/thegram-cloud/SKILL.md`) and enters this repository only through the validated public `thegram-cloud-5.2.0.zip` release snapshot. `skill-source.lock.json` records that archive's SHA256, version, source path and the exact SHA256 of each imported file. The API plugin repository and the Thegram MCP server (which sends the skill to Claude) carry the same file byte for byte; after an import, copy `skills/thegram-cloud/SKILL.md` into both and compare it with the hash in the lock. The Claude plugin carries no copy.
 
 To import a later validated public release without changing the skill identity:
 
 ```sh
-python3 -B scripts/sync_skill.py --source /path/to/thegram-cloud-5.1.0.zip
+python3 -B scripts/sync_skill.py --source /path/to/thegram-cloud-5.2.0.zip
 ```
 
 The importer validates the archive before writing, replaces only its owned skill tree and updates the lock. Do not edit the generated skill independently. Set the release version in `plugin.json`, preserve the marketplace's local source route, and keep the remote MCP configuration and registered name unchanged.
