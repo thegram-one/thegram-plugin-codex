@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.7.0 — 2026-11-30
+
+- Skill: copied from thegram-vault at the commit that makes the server refuse a link whose predicate is none of the ten (`related`, `supports`, `contradicts`, `depends`, `implements`, `replaces`, `derives`, `blocks`, `enables`, `part-of`). The closing rule now relates a risk's evidence with `supports` only (it named `mitigates`/`resolves`, which the server dropped without a word) and tells the agent to read the `notes` and `warnings` of every write. The skill is 3,985 characters, under the 4,000 limit. `skill-source.lock.json` pins the new thegram-vault commit and SHA256. Connector configuration and permissions are unchanged.
+
 ## 5.6.0 — 2026-11-30
 
 - Skill: copied from the Thegram MCP server's own skill (`thegram-vault`), which is now its only source, instead of from `thegram-skill`. Before the first document or records write it reads `@guide/types` once (the fourteen questions that pick the record type of each fact, `knowledge` last). The uploaded-file route names `vault_file_*`, the tools the server lists to API-key connections, not the retired `vault_doc_*`; the OAuth connection is listed no file tool, so the route stays dormant here. The skill is 3,971 characters, under the 4,000 limit. `skill-source.lock.json` now pins the thegram-vault commit and the file's SHA256; `scripts/sync_skill.py --source` takes a thegram-vault checkout instead of a release ZIP. Connector configuration and permissions are unchanged.
