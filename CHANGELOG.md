@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.6.0 — 2026-11-30
+
+- Skill: copied from the Thegram MCP server's own skill (`thegram-vault`), which is now its only source, instead of from `thegram-skill`. Before the first document or records write it reads `@guide/types` once (the fourteen questions that pick the record type of each fact, `knowledge` last). The uploaded-file route names `vault_file_*`, the tools the server lists to API-key connections, not the retired `vault_doc_*`; the OAuth connection is listed no file tool, so the route stays dormant here. The skill is 3,971 characters, under the 4,000 limit. `skill-source.lock.json` now pins the thegram-vault commit and the file's SHA256; `scripts/sync_skill.py --source` takes a thegram-vault checkout instead of a release ZIP. Connector configuration and permissions are unchanged.
+
 ## 5.5.0 — 2026-11-29
 
 - Skill: the uploaded-file route names the document store's tools after the server split `vault_doc` into tools by what each changes: when the `vault_doc_*` tools are listed, read the file as saved with `vault_doc_read`; to edit, open it with `vault_doc_open`, stage steps with `vault_doc_edit` and save with `vault_doc_commit`; never open an original to answer a question. The skill is 3,890 characters, under the 4,000 limit. Connector configuration and permissions are unchanged.
