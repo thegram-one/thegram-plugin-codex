@@ -25,6 +25,8 @@ import zipfile
 
 PLUGIN_NAME = "thegram-cloud"
 SKILL_ROOT = "skills/thegram-cloud"
+SKILL_SOURCE_REPOSITORY = "thegram-one/thegram-vault"
+SKILL_SOURCE_PATH = "rust/vaultd/crates/mcp/src/skills/thegram-cloud/SKILL.md"
 PRIVATE_MANIFEST = ".codex-plugin/plugin.json"
 PUBLIC_FILES = ("plugin.json", "mcp.json", "LICENSE", "NOTICE")
 PUBLIC_TREES = ("skills", "assets")
@@ -349,13 +351,14 @@ def shared_skill_hashes(files: dict[str, bytes], prefix: str) -> dict[str, str]:
 def verify_shared_skill(root: Path) -> None:
     lock = json.loads(read_local_file(root / "skill-source.lock.json"))
     source = lock.get("source", {})
-    archive = source.get("archive", "")
-    if source.get("path") != SKILL_ROOT or not isinstance(archive, str) or not archive.endswith(".zip") or "/" in archive or "\\" in archive:
-        raise PackageError("The shared workflow lock must identify its public release archive")
+    if source.get("repository") != SKILL_SOURCE_REPOSITORY or source.get("path") != SKILL_SOURCE_PATH:
+        raise PackageError("The shared workflow lock must identify its thegram-vault source file")
+    if not re.fullmatch(r"[0-9a-f]{40}", str(source.get("commit", ""))):
+        raise PackageError("The shared workflow must pin the thegram-vault commit it was copied at")
     if not re.fullmatch(r"[0-9a-f]{64}", str(source.get("sha256", ""))):
-        raise PackageError("The shared workflow must pin the release archive SHA256")
-    check_version(source.get("version"))
-    if shared_skill_hashes(local_tree(root, SKILL_ROOT), SKILL_ROOT) != lock.get("files"):
+        raise PackageError("The shared workflow must pin the source file SHA256")
+    hashes = shared_skill_hashes(local_tree(root, SKILL_ROOT), SKILL_ROOT)
+    if hashes != lock.get("files") or hashes.get("SKILL.md") != source["sha256"]:
         raise PackageError("Bundled workflow differs from the pinned shared skill; run scripts/sync_skill.py")
 
 

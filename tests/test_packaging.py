@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import warnings
 import zipfile
 
@@ -18,6 +19,8 @@ REPOSITORY = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("package_plugin", REPOSITORY / "scripts/package_plugin.py")
 package = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(package)
+sys.path.insert(0, str(REPOSITORY / "scripts"))
+import sync_skill  # noqa: E402
 
 
 def skill(name="thegram-cloud", body=""):
@@ -45,7 +48,8 @@ class PackagingTests(unittest.TestCase):
         files = {"SKILL.md": (self.root / "skills/thegram-cloud/SKILL.md").read_bytes(),
                  "references/examples.md": (self.root / "skills/thegram-cloud/references/examples.md").read_bytes()}
         self.put("skill-source.lock.json", package.json_bytes({
-            "source": {"archive": "fixture.zip", "sha256": "0" * 64, "path": "skills/thegram-cloud", "version": "1.5.0"},
+            "source": {"repository": package.SKILL_SOURCE_REPOSITORY, "path": package.SKILL_SOURCE_PATH, "commit": "0" * 40,
+                       "sha256": hashlib.sha256(files["SKILL.md"]).hexdigest()},
             "files": {name: hashlib.sha256(data).hexdigest() for name, data in files.items()},
         }))
 
@@ -383,6 +387,29 @@ class PackagingTests(unittest.TestCase):
                                 capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse(output.exists())
+
+    def test_sync_copies_the_committed_vault_skill_and_pins_its_commit(self):
+        vault = self.directory / "vault"
+        (vault / sync_skill.SKILL_SOURCE_PATH).parent.mkdir(parents=True)
+        source = skill(body="Written once in thegram-vault.")
+        (vault / sync_skill.SKILL_SOURCE_PATH).write_bytes(source)
+        with mock.patch.object(sync_skill, "git", side_effect=lambda _, *args: "" if args[0] == "status" else "a" * 40):
+            lock = sync_skill.sync(vault, self.root)
+        self.assertEqual((self.root / "skills/thegram-cloud/SKILL.md").read_bytes(), source)
+        self.assertFalse((self.root / "skills/thegram-cloud/references/examples.md").exists())
+        self.assertEqual(lock["source"]["commit"], "a" * 40)
+        self.assertEqual(lock["files"], {"SKILL.md": hashlib.sha256(source).hexdigest()})
+        package.verify_shared_skill(self.root)
+
+    def test_sync_refuses_a_vault_skill_that_is_not_committed(self):
+        vault = self.directory / "vault"
+        (vault / sync_skill.SKILL_SOURCE_PATH).parent.mkdir(parents=True)
+        (vault / sync_skill.SKILL_SOURCE_PATH).write_bytes(skill(body="Edited, not committed."))
+        before = (self.root / "skills/thegram-cloud/SKILL.md").read_bytes()
+        with mock.patch.object(sync_skill, "git", return_value=" M " + sync_skill.SKILL_SOURCE_PATH):
+            with self.assertRaises(sync_skill.PackageError):
+                sync_skill.sync(vault, self.root)
+        self.assertEqual((self.root / "skills/thegram-cloud/SKILL.md").read_bytes(), before)
 
 
 if __name__ == "__main__":
