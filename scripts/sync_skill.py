@@ -18,20 +18,26 @@ def git(source: Path, *args: str) -> str:
 
 
 def sync(source: Path, root: Path) -> dict:
-    data = read_local_file(source / SKILL_SOURCE_PATH)
-    if git(source, "status", "--porcelain", "--", SKILL_SOURCE_PATH):
+    # The skill is SKILL.md and the reference files it names beside it (ROOMS.md), all taken from the one source directory.
+    source_dir = (source / SKILL_SOURCE_PATH).parent
+    relative_dir = str(Path(SKILL_SOURCE_PATH).parent)
+    names = sorted(entry.name for entry in source_dir.iterdir() if entry.is_file() and entry.suffix == ".md")
+    if "SKILL.md" not in names:
+        raise PackageError("The thegram-vault checkout has no SKILL.md in the shared skill directory")
+    if git(source, "status", "--porcelain", "--", relative_dir):
         raise PackageError("The shared skill in the thegram-vault checkout is not committed; commit it first")
     commit = git(source, "rev-parse", "HEAD")
-    skill = SKILL_ROOT + "/SKILL.md"
-    validate_skill_files({skill: data}, [SKILL_ROOT])
+    files = {SKILL_ROOT + "/" + name: read_local_file(source_dir / name) for name in names}
+    validate_skill_files(files, [SKILL_ROOT])
     existing = local_tree(root, SKILL_ROOT)
-    for name in existing.keys() - {skill}:
+    for name in existing.keys() - files.keys():
         (root / name).unlink()
-    (root / skill).write_bytes(data)
-    digest = hashlib.sha256(data).hexdigest()
+    for name, data in files.items():
+        (root / name).write_bytes(data)
+    digest = hashlib.sha256(files[SKILL_ROOT + "/SKILL.md"]).hexdigest()
     lock = {
         "source": {"repository": SKILL_SOURCE_REPOSITORY, "path": SKILL_SOURCE_PATH, "commit": commit, "sha256": digest},
-        "files": shared_skill_hashes({skill: data}, SKILL_ROOT),
+        "files": shared_skill_hashes(files, SKILL_ROOT),
     }
     (root / "skill-source.lock.json").write_bytes(json_bytes(lock))
     verify_shared_skill(root)
