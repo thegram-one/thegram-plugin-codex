@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.9.0 — 2026-12-01
+
+- Released at the same version as the Claude and API-key plugins, which had moved apart (5.2.0, 5.8.0). The skill is unchanged from 5.7.0 (SHA256 `5390a8a4…`, the copy the Thegram server sends). README: the guide references are read for the question at hand, as the skill says. Connector configuration and permissions are unchanged.
+
 ## 5.7.0 — 2026-11-30
 
 - Skill: copied from thegram-vault at the commit that makes the server refuse a link whose predicate is none of the ten (`related`, `supports`, `contradicts`, `depends`, `implements`, `replaces`, `derives`, `blocks`, `enables`, `part-of`). The closing rule now relates a risk's evidence with `supports` only (it named `mitigates`/`resolves`, which the server dropped without a word) and tells the agent to read the `notes` and `warnings` of every write. The skill is 3,985 characters, under the 4,000 limit. `skill-source.lock.json` pins the new thegram-vault commit and SHA256. Connector configuration and permissions are unchanged.
