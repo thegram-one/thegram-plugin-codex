@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.11.0 — 2026-12-01
+
+- Skill: `ROOMS.md` (SHA256 `509e2ba0…`, copied from `thegram-vault` 566971d4; `SKILL.md` is unchanged, `2e8d92c2…`) now says when an agent mentions a person: only for a risk or a decision that cannot be undone and is not the agent's to make, as a notice and never a gate (no waiting for the answer, no taking it as approval to execute, no pausing other tasks). It also says that finished work nobody has confirmed yet (`unverified_evidence`, `dependency_unverified`) does not stop an agent from taking the next task, while `unfinished`, `missing`, `approval_required` and `unapproved_origin` still do. Released together with the Claude and API-key plugins. Connector configuration and permissions are unchanged.
+
 ## 5.10.0 — 2026-12-01
 
 - Skill: copied from `thegram-vault` at the commit that adds the room rules. `SKILL.md` (SHA256 `2e8d92c2…`) points to `ROOMS.md` (SHA256 `95b1b43a…`), which is bundled beside it: how an agent joins a document room (`vault_query` shapes `roster` and `room`), claims a task, reports in its thread, asks a person with a comment mention (it lands in their inbox and only their own reply closes it) and hands work over. `scripts/sync_skill.py` copies every markdown file of the skill directory; `skill-source.lock.json` pins both. Released together with the Claude and API-key plugins. Connector configuration and permissions are unchanged.
