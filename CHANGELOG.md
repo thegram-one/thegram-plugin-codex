@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.12.0 — 2026-12-04
+
+- Released together with the Claude and API-key plugins. The API-key plugin's README now says that the services connected once under Settings > Connect services are read by every API key (through `vault_connect`, which only API-key connections are listed) and by Thegram AI. This plugin's connection and skill are unchanged (`SKILL.md` `2e8d92c2…`, `ROOMS.md` `509e2ba0…`). Connector configuration and permissions are unchanged.
+
 ## 5.11.0 — 2026-12-01
 
 - Skill: `ROOMS.md` (SHA256 `509e2ba0…`, copied from `thegram-vault` 566971d4; `SKILL.md` is unchanged, `2e8d92c2…`) now says when an agent mentions a person: only for a risk or a decision that cannot be undone and is not the agent's to make, as a notice and never a gate (no waiting for the answer, no taking it as approval to execute, no pausing other tasks). It also says that finished work nobody has confirmed yet (`unverified_evidence`, `dependency_unverified`) does not stop an agent from taking the next task, while `unfinished`, `missing`, `approval_required` and `unapproved_origin` still do. Released together with the Claude and API-key plugins. Connector configuration and permissions are unchanged.
