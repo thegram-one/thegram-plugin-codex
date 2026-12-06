@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.14.0 — 2026-12-06
+
+- Skill: copied from `thegram-vault` 55a6abed (`SKILL.md` d2776c1d…, `WORK.md` 62f10d6c…, `ROOMS.md` 51ca4a9b…). New `WORK.md` is one loop for agents, pull, claim, do, close, report: take a task only when a person approved it (`decided`), turn a person's comment into a task, close with linked evidence, report once by mentioning the person, and edit `## Architecture` and `## Handoff` in place instead of adding progress sections. Work finished three times in one shape becomes a skill draft and a task for the person to publish it, never a published skill. `ROOMS.md` now holds only listening, handover and stop; `SKILL.md` routes to both and drops its project-engineering and closing paragraphs. The loop text ran in 21 cold omp sessions against the live server before this release. 5.13.0 was merged without a tag; this release includes it. Released together with the Claude, Codex/ChatGPT, API-key and Gemini plugins. Connector configuration and permissions are unchanged.
+- The server release that sends the same text, and drops the decision, risk and requirement statuses from its instructions and tool schemas, is thegram-vault PR 784.
+
 ## 5.13.0 — 2026-12-06
 
 - Skill: copied from `thegram-vault` c552b5b6 (`SKILL.md` `62ba1069…`, `ROOMS.md` `a91fc3ca…`). A task is the ticket people and agents share: an agent asks a person for an approval, credential or decision by giving them a task (owner: their name, a criterion their answer meets) and making its own task depend on it; the server tells the person in the task's thread and their answer comes back to the agent in its room. An agent lists the tasks given to it with `where owner = me`, and breaks its task into steps it owns that are `part-of` it, which a person sees as progress. `SKILL.md` also carries the server's earlier change that only a task has a status. Released together with the Claude and API-key plugins. Connector configuration and permissions are unchanged.
