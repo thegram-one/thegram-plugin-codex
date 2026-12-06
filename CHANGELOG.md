@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.13.0 — 2026-12-06
+
+- Skill: copied from `thegram-vault` c552b5b6 (`SKILL.md` `62ba1069…`, `ROOMS.md` `a91fc3ca…`). A task is the ticket people and agents share: an agent asks a person for an approval, credential or decision by giving them a task (owner: their name, a criterion their answer meets) and making its own task depend on it; the server tells the person in the task's thread and their answer comes back to the agent in its room. An agent lists the tasks given to it with `where owner = me`, and breaks its task into steps it owns that are `part-of` it, which a person sees as progress. `SKILL.md` also carries the server's earlier change that only a task has a status. Released together with the Claude and API-key plugins. Connector configuration and permissions are unchanged.
+
 ## 5.12.0 — 2026-12-04
 
 - Released together with the Claude and API-key plugins. The API-key plugin's README now says that the services connected once under Settings > Connect services are read by every API key (through `vault_connect`, which only API-key connections are listed) and by Thegram AI. This plugin's connection and skill are unchanged (`SKILL.md` `2e8d92c2…`, `ROOMS.md` `509e2ba0…`). Connector configuration and permissions are unchanged.
