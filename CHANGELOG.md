@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.15.0 — 2026-12-07
+
+- Skill: copied from `thegram-vault` b886c353 (`SKILL.md` 0c56927c…, `WORK.md` e69d1fd5…; `ROOMS.md` unchanged). `SKILL.md`: a question about an uploaded file is answered from its content, by the file's name, without naming the `.gram` document, a path, a revision or a hash, and its route no longer names file tools.
+- Released together with the Claude, API-key and Gemini plugins. This connection is unchanged; the server now lists an API key the same tools as this OAuth connection (thegram-vault PR 804). Connector configuration and permissions are unchanged.
+
 ## 5.14.2 — 2026-12-07
 
 - Skill: copied from `thegram-vault` deb192b4 (`WORK.md` f243d578…, `SKILL.md` 73cc5067…; `ROOMS.md` unchanged). `WORK.md`: make a task only when someone must own and close it alone, fold steps and checklists into one task's description and criterion, and say an agent's own steps in its thread. `SKILL.md`: read `@guide/types` and `@guide/body` before the first write; a page states only what is true now (no change log, no old-against-new columns, no rollback history), draws what the reader needs as a card and keeps tables for comparison.
