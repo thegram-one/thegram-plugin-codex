@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.16.0 — 2026-12-10
+
+- Skill: copied from `thegram-vault` 3bff53f4 (`SKILL.md` 1dd873c8…, `WORK.md` f8246630…; `ROOMS.md` unchanged). `SKILL.md`: a person's own to-do or appointment is a `vault_add` note with `type` task or event, and the sentence that such things go only through an Inbox capability is gone. `WORK.md`: a claim is `status` `active` (no roster lookup), a completed task waits on nobody's confirmation, a task the person says they did is completed on their word, and their own to-do needs no criterion.
+- The server files such a note as a task the person owns (nobody is told, no approval) or an event at its time; a write's answer names who was told of a task given to them (`told`) and a note's answer the vault that took it (`vault`), a name nobody has comes back with the room's names, and an empty vault reads as an empty folder (thegram-vault PRs 822, 823, 824). Listing, README and review scenarios follow: the Inbox boundary text is replaced, one positive scenario registers a to-do and an appointment. Released together with the Claude, API-key and Gemini plugins. No changes to plugin identity, endpoint, permissions or credentials.
+
 ## 5.15.0 — 2026-12-07
 
 - Skill: copied from `thegram-vault` b886c353 (`SKILL.md` 0c56927c…, `WORK.md` e69d1fd5…; `ROOMS.md` unchanged). `SKILL.md`: a question about an uploaded file is answered from its content, by the file's name, without naming the `.gram` document, a path, a revision or a hash, and its route no longer names file tools.
