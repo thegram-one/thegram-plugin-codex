@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Skill: copied from `thegram-vault` (`SKILL.md` 1771ed07…, `WORK.md` aee26679…). `ROOMS.md` is gone: the server no longer has a document room, so there is no room feed to listen to (`vault_query` shapes `room` and `roster`, `@guide/room`). A whole-document `vault_read` carries the document's open comment threads as `comments`; a mention names a person who reads the document, never a connection; handing work over and publishing a repeated skill are lines of `WORK.md`. No changes to plugin identity, endpoint, permissions or credentials.
+
 ## 5.16.0 — 2026-12-10
 
 - Skill: copied from `thegram-vault` 3bff53f4 (`SKILL.md` 1dd873c8…, `WORK.md` f8246630…; `ROOMS.md` unchanged). `SKILL.md`: a person's own to-do or appointment is a `vault_add` note with `type` task or event, and the sentence that such things go only through an Inbox capability is gone. `WORK.md`: a claim is `status` `active` (no roster lookup), a completed task waits on nobody's confirmation, a task the person says they did is completed on their word, and their own to-do needs no criterion.
