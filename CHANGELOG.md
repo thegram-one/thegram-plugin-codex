@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Skill: copied from `thegram-vault` (`SKILL.md` 1771ed07…, `WORK.md` aee26679…). `ROOMS.md` is gone: the server no longer has a document room, so there is no room feed to listen to (`vault_query` shapes `room` and `roster`, `@guide/room`). A whole-document `vault_read` carries the document's open comment threads as `comments`; a mention names a person who reads the document, never a connection; handing work over and publishing a repeated skill are lines of `WORK.md`. No changes to plugin identity, endpoint, permissions or credentials.
+- Skill: copied from `thegram-vault` (`SKILL.md` 1771ed07…, `WORK.md` 0648bef5…). `ROOMS.md` is gone: the server no longer has a document room, so there is no room feed to listen to (`vault_query` shapes `room` and `roster`, `@guide/room`). What is written to the agent is read with `vault_query {shape: "comments", addressed: true}`: the threads that name its connection or account, answer a thread it opened or sit on a task it holds, a request (`level` L1) only when a person who may change the document wrote it. A whole-document `vault_read` also carries the open threads as `comments`. A person may name a connection the document knows in a comment; an agent names people only. Handing work over and publishing a repeated skill are lines of `WORK.md`. No changes to plugin identity, endpoint, permissions or credentials.
 
 ## 5.16.0 — 2026-12-10
 
