@@ -36,7 +36,7 @@
 
 ## 5.12.0 — 2026-12-04
 
-- Released together with the Claude and API-key plugins. The API-key plugin's README now says that the services connected once under Settings > Connect services are read by every API key (through `vault_connect`, which only API-key connections are listed) and by Thegram AI. This plugin's connection and skill are unchanged (`SKILL.md` `2e8d92c2…`, `ROOMS.md` `509e2ba0…`). Connector configuration and permissions are unchanged.
+- Released together with the Claude and API-key plugins. The API-key plugin's README now says that the services connected once under Settings > Connect services are read by every API key (through `vault_connect`, which only API-key connections are listed) and by thegram AI. This plugin's connection and skill are unchanged (`SKILL.md` `2e8d92c2…`, `ROOMS.md` `509e2ba0…`). Connector configuration and permissions are unchanged.
 
 ## 5.11.0 — 2026-12-01
 
@@ -48,7 +48,7 @@
 
 ## 5.9.0 — 2026-12-01
 
-- Released at the same version as the Claude and API-key plugins, which had moved apart (5.2.0, 5.8.0). The skill is unchanged from 5.7.0 (SHA256 `5390a8a4…`, the copy the Thegram server sends). README: the guide references are read for the question at hand, as the skill says. Connector configuration and permissions are unchanged.
+- Released at the same version as the Claude and API-key plugins, which had moved apart (5.2.0, 5.8.0). The skill is unchanged from 5.7.0 (SHA256 `5390a8a4…`, the copy the thegram server sends). README: the guide references are read for the question at hand, as the skill says. Connector configuration and permissions are unchanged.
 
 ## 5.7.0 — 2026-11-30
 
@@ -56,7 +56,7 @@
 
 ## 5.6.0 — 2026-11-30
 
-- Skill: copied from the Thegram MCP server's own skill (`thegram-vault`), which is now its only source, instead of from `thegram-skill`. Before the first document or records write it reads `@guide/types` once (the fourteen questions that pick the record type of each fact, `knowledge` last). The uploaded-file route names `vault_file_*`, the tools the server lists to API-key connections, not the retired `vault_doc_*`; the OAuth connection is listed no file tool, so the route stays dormant here. The skill is 3,971 characters, under the 4,000 limit. `skill-source.lock.json` now pins the thegram-vault commit and the file's SHA256; `scripts/sync_skill.py --source` takes a thegram-vault checkout instead of a release ZIP. Connector configuration and permissions are unchanged.
+- Skill: copied from the thegram MCP server's own skill (`thegram-vault`), which is now its only source, instead of from `thegram-skill`. Before the first document or records write it reads `@guide/types` once (the fourteen questions that pick the record type of each fact, `knowledge` last). The uploaded-file route names `vault_file_*`, the tools the server lists to API-key connections, not the retired `vault_doc_*`; the OAuth connection is listed no file tool, so the route stays dormant here. The skill is 3,971 characters, under the 4,000 limit. `skill-source.lock.json` now pins the thegram-vault commit and the file's SHA256; `scripts/sync_skill.py --source` takes a thegram-vault checkout instead of a release ZIP. Connector configuration and permissions are unchanged.
 
 ## 5.5.0 — 2026-11-29
 
@@ -128,7 +128,7 @@
 
 ## 4.8.2 — 2026-11-10
 
-- Skill: four sentences of the rules changed, together with the server's instructions (the same SHA-256 on both sides, `44fef823…2fbc04`), so that the rules ask a tool only for what its job needs and speak only of Thegram's tools. A host's connector check had reported the wording of 4.8.0 and 4.8.1 as asking for information beyond the stated operation. `vault_recall` is called for a question about what the person said, decided or prefers, and before the person is asked for a detail that a request leaves out, with the few words that name it; it was called for anything the assistant was about to do or answer, with the request as written. `vault_note` takes what the person asked to save, in their words. The first and last paragraphs name Thegram's tools only.
+- Skill: four sentences of the rules changed, together with the server's instructions (the same SHA-256 on both sides, `44fef823…2fbc04`), so that the rules ask a tool only for what its job needs and speak only of thegram's tools. A host's connector check had reported the wording of 4.8.0 and 4.8.1 as asking for information beyond the stated operation. `vault_recall` is called for a question about what the person said, decided or prefers, and before the person is asked for a detail that a request leaves out, with the few words that name it; it was called for anything the assistant was about to do or answer, with the request as written. `vault_note` takes what the person asked to save, in their words. The first and last paragraphs name thegram's tools only.
 - Needs the server release of 2026-11-10 (thegram-one/thegram-vault #421), which is deployed. The tool list is unchanged.
 - Checked with one step per request, the instructions and the tool list: default model 72 of 72; small model 54 of 54 with the skill and 212 of 216 with the instructions alone (108 of 108 with the 4.8.1 wording). Whole requests on the deployed server: a decision recalled and cited in one call by both models; an order with nothing remembered, small model 12 of 12 recalled, ordered nothing and asked. The host's own check was not rerun; a stand-in built from the published connector review rules reports over-collection for the 4.8.1 wording in 14 of 30 runs and for this one in 0 of 14.
 - No change to the `thegram-cloud` identity, the MCP URL, OAuth configuration, assets or listing metadata.
@@ -142,7 +142,7 @@
 
 ## 4.8.0 — 2026-11-10
 
-- Skill: rewritten as one page of 3.8 KB; it was eighteen rules in 6.5 KB. Its rules are the text the Thegram server sends as its instructions, byte for byte (`thegram-skill` and `thegram-vault` pin the same SHA-256, `7e20df79…08df6`), so an assistant given the skill, the instructions or both reads one contract. The rules route a request to one tool, first match wins: remember with `vault_note` only when asked, in any language; a count with `vault_exact`; public data through `vault_ask {op:"hubs"}`; what can be read or what changed with `vault_ask`; a document with `vault_change` and `vault_add`; and anything else that may depend on what the person said with `vault_recall`, before asking the person for the missing detail. The skill no longer lists the record types, tells the agent to find a document before a note, or sends it to the guide. The skill comes from the shared-skill release `thegram-cloud-4.8.0.zip` (`skill-source.lock.json`).
+- Skill: rewritten as one page of 3.8 KB; it was eighteen rules in 6.5 KB. Its rules are the text the thegram server sends as its instructions, byte for byte (`thegram-skill` and `thegram-vault` pin the same SHA-256, `7e20df79…08df6`), so an assistant given the skill, the instructions or both reads one contract. The rules route a request to one tool, first match wins: remember with `vault_note` only when asked, in any language; a count with `vault_exact`; public data through `vault_ask {op:"hubs"}`; what can be read or what changed with `vault_ask`; a document with `vault_change` and `vault_add`; and anything else that may depend on what the person said with `vault_recall`, before asking the person for the missing detail. The skill no longer lists the record types, tells the agent to find a document before a note, or sends it to the guide. The skill comes from the shared-skill release `thegram-cloud-4.8.0.zip` (`skill-source.lock.json`).
 - Checked with a model given exactly the server's instructions and tool list (`thegram-skill`, `evals/scenarios.json`, eighteen one-step scenarios): the small model chose the expected call in 107 of 108 runs and the default model in all 72, with the skill loaded or not. No real host has run it.
 - Publish after the server release that lists `vault_recall` and `vault_note`, drops the `guide` and `feedback` ops and sends these rules (thegram-one/thegram-vault #416, #417 and the unified-rules change). Before it the two tools are not listed, and the skill says to use the listed tools as their descriptions say.
 - Review materials (`plugin.json`, `review/`) no longer expect `vault_ask {op:"guide"}` and accept `vault_recall` where a scenario recalls.
@@ -170,20 +170,20 @@
 ## 4.7.2 — 2026-11-05
 
 - Fix the portable ZIP for the OpenAI plugin portal: it no longer contains `hooks/hooks.json`, and the packager now rejects any `hooks/` file in a public archive. The portal refuses plugins that contain hooks ("Plugins containing hooks cannot be submitted"), which blocked the 4.7.1 portable ZIP.
-- Claude Code installs from this repository still load `hooks/hooks.json` (the citation and completeness reminder after each Thegram read). The Claude ZIP never carried hooks.
+- Claude Code installs from this repository still load `hooks/hooks.json` (the citation and completeness reminder after each thegram read). The Claude ZIP never carried hooks.
 - No change to the bundled skill, the `thegram-cloud` identity, the MCP URL, OAuth configuration, assets or listing metadata.
 
 ## 4.7.1 — 2026-11-05
 
-- Remove the forced recording rules from the bundled skill: it no longer requires the agent to offer "Save this to Thegram?" for decisions, tasks, commitments and outcomes the person states, to avoid silent saves, or to report what it left unsaved. Whether to suggest or make a save the person did not ask for is the agent's judgment.
-- Keep the rest of recording unchanged: a request to record goes to the named Thegram vault, the agent writes what is known and names what is missing, follows the write procedure, and keeps the content in its answer when a write cannot land. Every read rule is unchanged.
+- Remove the forced recording rules from the bundled skill: it no longer requires the agent to offer "Save this to thegram?" for decisions, tasks, commitments and outcomes the person states, to avoid silent saves, or to report what it left unsaved. Whether to suggest or make a save the person did not ask for is the agent's judgment.
+- Keep the rest of recording unchanged: a request to record goes to the named thegram vault, the agent writes what is known and names what is missing, follows the write procedure, and keeps the content in its answer when a write cannot land. Every read rule is unchanged.
 - Keep `thegram-cloud`, the remote MCP URL, OAuth configuration, assets and listing metadata unchanged. The server instructions drop the same rules; no tool, scope or credential changes.
 
 ## 4.7.0 — 2026-11-04
 
 - Replace the bundled skill with the 4.7.0 release from the shared skill source (6 KB, was 15.4 KB) for the five tools the server now lists: `vault_ask` (questions; `op` `hubs`, `browse`, `changes`, `comments`, `guide`), `vault_read`, `vault_add` (`op` `create`, `comment`, `restore`, `feedback`), `vault_change` (`op` `edit`, `move`, `delete`) and `vault_exact`. It states which surface it serves and defers to the server instructions on any other.
 - Recording is the point: the agent records what the person asks to save, offers to record decisions, tasks, commitments and outcomes they state, never saves silently, and when a write cannot land keeps the content in its answer and says where it was not saved. Record types fall back to the closest type instead of a refusal.
-- A request to record into a named vault or folder ("Thegram-dev docs") goes to that Thegram vault, never a local file; the skill description lists the record words (record, save, 기록, 저장, 남겨) so hosts load it for them. The agent reads the subject's own sources (a repository's README, design notes, manifest) and records what is known, naming what is missing instead of refusing.
+- A request to record into a named vault or folder ("Thegram-dev docs") goes to that thegram vault, never a local file; the skill description lists the record words (record, save, 기록, 저장, 남겨) so hosts load it for them. The agent reads the subject's own sources (a repository's README, design notes, manifest) and records what is known, naming what is missing instead of refusing.
 - Reads decide the target first: the person's own work goes to `vault_ask` without scope; public or reference data goes through `vault_ask {op:"hubs", question}`, which ranks any number of hubs against the question (an unscoped answer also lists `scope.hub_candidates`). No hub is named in the skill. Hubs are never searched unscoped or mixed with own vaults, tags are copied from hits, `guide.gram`/`coverage.gram` explain a dataset, and a hit counts only when it matches every entity the question names.
 - Filters go only in quoted `plan.conditions`; `terms` and `options` are for a find only. Counts come only from a complete `vault_exact`; an unresolved one is retried once in the catalog's alias words. A complete result is exact only within its scope, unknown upstream coverage is reported, and exact snapshots are read within their ~15-minute life. A read that cannot meet a rule still answers and names what is partial.
 - Add a Claude Code hook (`hooks/hooks.json`) that follows every read answer with the citation and completeness rules. Other hosts rely on the skill and the server instructions.
@@ -191,7 +191,7 @@
 
 ## 4.6.0 — 2026-11-04
 
-- License the plugin under Apache-2.0 (`LICENSE`) with a `NOTICE` that reserves the Thegram name and logo. Both files ship in the portable and Claude ZIPs, and `license` in `plugin.json` and `.claude-plugin/plugin.json` changes from `UNLICENSED` to `Apache-2.0`.
+- License the plugin under Apache-2.0 (`LICENSE`) with a `NOTICE` that reserves the thegram name and logo. Both files ship in the portable and Claude ZIPs, and `license` in `plugin.json` and `.claude-plugin/plugin.json` changes from `UNLICENSED` to `Apache-2.0`.
 - Rewrite the listing around the current thegram.one concept, the AI knowledge base for enterprise AX: new descriptions, keywords, capabilities, default prompts and Korean translation. Add `documentationUrl` (https://docs.thegram.one) and point the portable manifest at `thegram-one/thegram-plugin`.
 - Replace the bundled skill with the 4.6.0 release from the shared skill source. It covers the 14-tool surface including `vault_exact`, adds a table of the 22 record types (what each holds and which neighbouring type it is not) that drives the filter when reading and the type when writing, maps common questions to `type`, `status`, date and `vault_exact` calls, asks for `vault_guide` before the first write, and carries the coverage and validity cautions: candidates and groups never prove a count, and only a complete `vault_exact` execution does.
 - Add the Codex marketplace `.agents/plugins/marketplace.json` (`codex plugin marketplace add thegram-one/thegram-plugin`, then `codex plugin add thegram-cloud@thegram-cloud`) and the README steps for installing on Codex and for replacing OAuth with an API key.
@@ -269,7 +269,7 @@
 
 ## 2.0.9 — 2026-10-16
 
-- The Claude manifest declares the directory listing fields: display name Thegram, the Thegram logo as its icon, and the support, privacy policy and terms URLs. This clears the directory validator's missing privacy policy warning. No MCP, OAuth, skill, server, credential or production setting is changed.
+- The Claude manifest declares the directory listing fields: display name thegram, the thegram logo as its icon, and the support, privacy policy and terms URLs. This clears the directory validator's missing privacy policy warning. No MCP, OAuth, skill, server, credential or production setting is changed.
 
 ## 2.0.8 — 2026-10-16
 
@@ -307,13 +307,13 @@
 ## 2.0.2 — 2026-10-16
 
 - Recording: when saving is authorized, the skill maps each kind of outcome to one linked record (accepted or replaced decision, shipped or verified event, caveat as risk or task, status change with `old`, metric observation) and reads the root project record before the first write. Nothing qualifying means nothing is written.
-- Folders: Thegram Cloud vaults support folders (`gram_folder`, `gram_move`, `gram_list {}`), so the skill reuses a document wherever it sits, moves or creates folders only when asked, and never creates a second document because an expected path is empty. Contracts no longer claim only root vault documents are writable.
+- Folders: thegram Cloud vaults support folders (`gram_folder`, `gram_move`, `gram_list {}`), so the skill reuses a document wherever it sits, moves or creates folders only when asked, and never creates a second document because an expected path is empty. Contracts no longer claim only root vault documents are writable.
 - Writes: `gram_create` accepts `request_id` and replays an identical create; Cloud `gram_patch` rejects `action`/`action_target` (`E_ARGUMENT`), so template requirements are met with ordinary operations and `E_ACTION` guidance is removed. `gram_relations` takes `from: {path, entity}`.
 - Tools, MCP/OAuth configuration, package identity and review cases are unchanged from 2.0.1.
 
 ## 2.0.1 — 2026-10-14
 
-- Thegram 2.0.1 shows one dashboard per document type: `project@1` Project Tracker, `schedule@1` Journal, `knowledge@1` Knowledge. The bundled skill, contracts and README now say so: pick one template for a new document with `gram_create {template}`; only a declared document is editable on its dashboard; a document without a template shows Core's recommended dashboard (`~project@1`) read-only, and the agent declares a template only when the user asks; an unknown template declaration has no dashboard. Wording that suggested several screens or boards per template is removed.
+- thegram 2.0.1 shows one dashboard per document type: `project@1` Project Tracker, `schedule@1` Journal, `knowledge@1` Knowledge. The bundled skill, contracts and README now say so: pick one template for a new document with `gram_create {template}`; only a declared document is editable on its dashboard; a document without a template shows Core's recommended dashboard (`~project@1`) read-only, and the agent declares a template only when the user asks; an unknown template declaration has no dashboard. Wording that suggested several screens or boards per template is removed.
 - Tools, MCP/OAuth configuration, package identity and review cases are unchanged from 2.0.0.
 
 ## 2.0.0 — 2026-10-14
@@ -321,7 +321,7 @@
 - Start new memories from a template: schedule@1 for schedules and journals, project@1 for tasks and projects, knowledge@1 for research, knowledge and operations notes. Create with `gram_create {template}` and follow `gram_profile {topic: "templates"}` for required fields, status values and action ids.
 - Write to the head by default: omit base_revision and expected_hash, give each set/unset `old` (the value read, null if empty) and use `values` for repeated fields. Reread and decide on `E_PRECONDITION`; fix `E_TEMPLATE` and `E_ACTION` by `details.diagnostics` (field, expected, example) before dropping an action.
 - Add live agent-scope MCP E2E with a fresh Logto client, one-time-token cookie sign-in, CSRF-protected grant management, default-only visibility, hidden ungranted vaults, read/write enforcement, and immediate revocation with the same unexpired MCP token/session. Clean temporary vaults/documents and the Logto application; write credential-redacted JSON request/response evidence.
-- Keep the ordinary MCP E2E on the default granted Thegram vault unless a pre-granted mount is specified; creating an arbitrary vault no longer implies agent write access.
+- Keep the ordinary MCP E2E on the default granted thegram vault unless a pre-granted mount is specified; creating an arbitrary vault no longer implies agent write access.
 - Explain per-agent scopes and Connected agents settings in README, package descriptions, reviewer expectations and bundled skill error guidance. Preserve five positive and three negative review cases and existing package identity/version/OAuth bindings.
 - Record the unavailable MCP document-delete coverage explicitly: no deletion tool exists, and app API tokens do not exercise agent grants. Report the next endpoint’s production MCP audience as an isolation risk.
 - Document Claude custom-connector setup using the existing MCP endpoint and CIMD OAuth, separately from bundled-skill installation and directory publication.
@@ -329,7 +329,7 @@
 
 ## 1.5.4 — 2026-10-13
 
-- Thegram Cloud recall now ranks by meaning like the desktop app: `semantic` and `hybrid` work and `auto` fuses keyword and semantic ranks. Update the skill, contracts and README, which previously said cloud recall was keyword-only.
+- thegram Cloud recall now ranks by meaning like the desktop app: `semantic` and `hybrid` work and `auto` fuses keyword and semantic ranks. Update the skill, contracts and README, which previously said cloud recall was keyword-only.
 - Explain how to recognize a keyword fallback: `gram_capabilities.semantic` unavailable, or a recall reporting `mode`/`reason` such as `SEMANTIC_INDEX_STALE` while a new document is indexed. Historical (`as_of`) recall stays keyword-only.
 
 The server-side change was deployed separately to vault.thegram.one; this package changes no MCP/OAuth configuration, credentials, access or scopes.

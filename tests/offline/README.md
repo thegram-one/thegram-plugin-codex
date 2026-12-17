@@ -17,7 +17,7 @@ packages into a temporary Go module. An in-package test supplies a fake
 `Workspaces` implementation with synthetic mounts and temporary `.gram` files,
 then executes the real gateway and native Core. Go module downloads are disabled.
 No HTTP server or MCP session starts; no OAuth, provider connection, cloud account,
-local Thegram app, or real mount is used. The scratch module/storage/cache are
+local thegram app, or real mount is used. The scratch module/storage/cache are
 removed on exit. The source checkout and binary are read, not modified.
 
 Checks cover the fixture lifecycle and its selective retrieval calls; source and
