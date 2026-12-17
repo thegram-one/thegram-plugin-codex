@@ -137,7 +137,7 @@ class PackagingTests(unittest.TestCase):
 
     def test_old_owned_location_is_replaced_without_conflicting_instructions(self):
         files = self.private_files(["./old-memory/", "./custom-skills/"])
-        files["old-memory/SKILL.md"] = skill(body="Old Thegram instructions.")
+        files["old-memory/SKILL.md"] = skill(body="Old thegram instructions.")
         files["old-memory/references/stale.md"] = b"stale"
         files["custom-skills/extra/SKILL.md"] = skill("extra")
         updated = self.update(files)

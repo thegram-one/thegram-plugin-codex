@@ -1,12 +1,12 @@
-# Thegram Cloud for Codex and ChatGPT
+# thegram Cloud for Codex and ChatGPT
 
-Thegram is the AI knowledge base for enterprise AX: it turns scattered documents and decisions into linked goals, decisions, requirements, evidence and sources that people, Thegram AI, ChatGPT and Codex read as one record. Every answer can end with the documents it rests on, and every change is kept as history. This plugin pairs the Thegram remote MCP connector with one skill: ask Codex or ChatGPT to find an earlier decision, list the open risks of a project, count records exactly, or remember what you tell it to keep.
+thegram is the AI knowledge base for enterprise AX: it turns scattered documents and decisions into linked goals, decisions, requirements, evidence and sources that people, thegram AI, ChatGPT and Codex read as one record. Every answer can end with the documents it rests on, and every change is kept as history. This plugin pairs the thegram remote MCP connector with one skill: ask Codex or ChatGPT to find an earlier decision, list the open risks of a project, count records exactly, or remember what you tell it to keep.
 
-Version 5.17.0 keeps the existing connection settings. The server lists a sixth tool, `vault_curate`, which settles the records a write may have made doubtful and does nothing in a vault where curation is off; the skill, copied from the Thegram MCP server, says when to use it and fits the 4,000 characters a host may keep. Asked to register your own to-do or appointment, the assistant now files it with one `vault_add` note call (`type` task or event) as a task you own or an event at its time, which your Thegram home and schedule show; the skill no longer says such things need an Inbox capability. The optional skill routes requests to the connected server and points to `WORK.md`, the loop an agent follows for tasks and project documents: pull the tasks a person approved (or turn what they ask, in conversation or in a comment written to it, into one), claim by setting `status` `active`, do, close with linked evidence, and report once to that person's inbox; `## Architecture` and `## Handoff` are edited in place, never appended to. Only a task has a status. It is now copied from the Thegram MCP server's own skill: before the first document or records write it reads `@guide/types` once, so each fact gets the record type its meaning needs, and it reads the `notes` and `warnings` of every write; a question about an uploaded file is answered from its content, by the file's name. When its schemas advertise `@guide/types`, `@guide/body` or `@guide/edit`, read the one for the question at hand. Earlier four-tool servers work without these references. No additional access or sign-in is required for an existing connection.
+Version 5.17.0 keeps the existing connection settings. The server lists a sixth tool, `vault_curate`, which settles the records a write may have made doubtful and does nothing in a vault where curation is off; the skill, copied from the thegram MCP server, says when to use it and fits the 4,000 characters a host may keep. Asked to register your own to-do or appointment, the assistant now files it with one `vault_add` note call (`type` task or event) as a task you own or an event at its time, which your thegram home and schedule show; the skill no longer says such things need an Inbox capability. The optional skill routes requests to the connected server and points to `WORK.md`, the loop an agent follows for tasks and project documents: pull the tasks a person approved (or turn what they ask, in conversation or in a comment written to it, into one), claim by setting `status` `active`, do, close with linked evidence, and report once to that person's inbox; `## Architecture` and `## Handoff` are edited in place, never appended to. Only a task has a status. It is now copied from the thegram MCP server's own skill: before the first document or records write it reads `@guide/types` once, so each fact gets the record type its meaning needs, and it reads the `notes` and `warnings` of every write; a question about an uploaded file is answered from its content, by the file's name. When its schemas advertise `@guide/types`, `@guide/body` or `@guide/edit`, read the one for the question at hand. Earlier four-tool servers work without these references. No additional access or sign-in is required for an existing connection.
 
 ## One plugin per host
 
-Thegram publishes three plugin repositories. Each carries only what its host loads.
+thegram publishes three plugin repositories. Each carries only what its host loads.
 
 | Host | Repository | Sign-in |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ codex plugin add thegram-cloud@thegram-cloud
 codex mcp login thegram
 ```
 
-The plugin brings the skill (`thegram-cloud:thegram-cloud`) and the remote `thegram` MCP server; `codex mcp login thegram` signs in with your Thegram account through OAuth in the browser. Installing the plugin alone does not authorize access to your data. In the Codex app, add the same marketplace from the Plugins directory. Update with `codex plugin marketplace upgrade thegram-cloud`.
+The plugin brings the skill (`thegram-cloud:thegram-cloud`) and the remote `thegram` MCP server; `codex mcp login thegram` signs in with your thegram account through OAuth in the browser. Installing the plugin alone does not authorize access to your data. In the Codex app, add the same marketplace from the Plugins directory. Update with `codex plugin marketplace upgrade thegram-cloud`.
 
 If you added this marketplace from `thegram-one/thegram-plugin` before 4.7.4, switch the source once; the plugin identity and the OAuth login stay the same:
 
@@ -53,7 +53,7 @@ Each agent has its own access scope. Connecting Drive or owning another vault do
 
 Memory requests go to `https://vault.thegram.one/mcp`. Requests can contain structured queries and search words, selected document and record identifiers, and content and source references the user authorizes the assistant to save. The server returns the authorized vault or separately connected Drive data requested through that connection. OAuth sign-in follows the server's advertised authentication flow.
 
-The plugin itself does not fetch Slack, Gmail or unrelated connected-app data. Reading another source does not authorize copying it into Thegram. Retrieval and drafts stay read-only. Writes stay within the approved purpose and destination. A save is reported with the ref and the sync state the server returned, and a queued write is not reported as saved. Search ranking is not guaranteed.
+The plugin itself does not fetch Slack, Gmail or unrelated connected-app data. Reading another source does not authorize copying it into thegram. Retrieval and drafts stay read-only. Writes stay within the approved purpose and destination. A save is reported with the ref and the sync state the server returned, and a queued write is not reported as saved. Search ranking is not guaranteed.
 
 No local MCP command, lifecycle hook or automatic package installation is declared. The Python and shell tools in `scripts/` and `tests/` are developer tools for building and checking the package, not code that the plugin starts on a user's machine.
 
@@ -64,7 +64,7 @@ No local MCP command, lifecycle hook or automatic package installation is declar
 
 ## Shared workflow provenance
 
-The skill is written once, in the Thegram MCP server (`thegram-vault`, `rust/vaultd/crates/mcp/src/skills/thegram-cloud/SKILL.md`), which sends it to Claude; this repository and the API plugin carry the same files (`SKILL.md` and `WORK.md`) byte for byte, and the Claude plugin carries no copy. `skill-source.lock.json` records the thegram-vault commit the file was copied at, its SHA256 and the SHA256 of each file in the skill tree. `scripts/sync_skill.py --check` (run by CI) verifies the copy against the lock offline; `scripts/skill-copies.sh check` in thegram-vault compares it with the source on every skill change and nightly.
+The skill is written once, in the thegram MCP server (`thegram-vault`, `rust/vaultd/crates/mcp/src/skills/thegram-cloud/SKILL.md`), which sends it to Claude; this repository and the API plugin carry the same files (`SKILL.md` and `WORK.md`) byte for byte, and the Claude plugin carries no copy. `skill-source.lock.json` records the thegram-vault commit the file was copied at, its SHA256 and the SHA256 of each file in the skill tree. `scripts/sync_skill.py --check` (run by CI) verifies the copy against the lock offline; `scripts/skill-copies.sh check` in thegram-vault compares it with the source on every skill change and nightly.
 
 To take a later version of the skill, from a thegram-vault checkout with the change committed:
 
@@ -106,4 +106,4 @@ The English [reviewer guide](review/reviewer-guide.md) defines five positive and
 
 Follow [CHANGELOG.md](CHANGELOG.md). Publishing a package does not deploy the server or change OAuth scopes or credentials.
 
-License: [Apache-2.0](LICENSE) for this plugin's manifests, skill and packaging scripts; [NOTICE](NOTICE) reserves the Thegram name and logo, and the Thegram service and apps are provided under their own [terms](https://vault.thegram.one/legal/terms). Both files ship in every package.
+License: [Apache-2.0](LICENSE) for this plugin's manifests, skill and packaging scripts; [NOTICE](NOTICE) reserves the thegram name and logo, and the thegram service and apps are provided under their own [terms](https://vault.thegram.one/legal/terms). Both files ship in every package.

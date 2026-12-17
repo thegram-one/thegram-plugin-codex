@@ -288,7 +288,7 @@ def no_apps(value: object, path: str) -> None:
 def public_server(files: dict[str, bytes], name: str) -> dict:
     servers = load_json(files, name).get("mcpServers")
     if not isinstance(servers, dict) or set(servers) != {"thegram"} or not isinstance(servers["thegram"], dict):
-        raise PackageError(f"Expected only the existing Thegram server in {name}")
+        raise PackageError(f"Expected only the existing thegram server in {name}")
     return servers["thegram"]
 
 
@@ -318,7 +318,7 @@ def validate_public(files: dict[str, bytes], expected_version: str | None = None
     validate_skill_files(files, ["skills"])
     server = public_server(files, "mcp.json")
     if server != {"type": "streamable-http", "url": "https://vault.thegram.one/mcp"}:
-        raise PackageError("Portable Thegram endpoint/type changed or includes private settings")
+        raise PackageError("Portable thegram endpoint/type changed or includes private settings")
     extensions = manifest.get("extensions", {})
     if not isinstance(extensions, dict) or not isinstance(extensions.get("com.openai", {}), dict):
         raise PackageError("Portable extensions must be objects")
