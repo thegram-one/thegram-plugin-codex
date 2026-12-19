@@ -1,10 +1,10 @@
 # English review guide
 
-Thegram Cloud is purpose-based memory for people and AI working together, for plans, research, shared projects and everyday work—not only developers or agents. One structured .gram file keeps useful information, sources, decisions, relationships and change history together. Supported Thegram apps present document/dashboard/graph views of those same records and their revision history, rather than separately maintained documents or histories. Cloud supports Document and Dashboard; Graph is available in the desktop app. Views depend on the recorded structure and app. People and AI use the same memory; AI persistence requires user authorization.
+Thegram Cloud is purpose-based memory for people and AI working together, for plans, research, shared projects and everyday work—not only developers or agents. One structured .gram file keeps useful information, sources, decisions, relationships and change history together. Supported Thegram apps present document/dashboard/graph views of those same records and their revision history, rather than separately maintained documents or histories. Views depend on the recorded structure and app. People and AI use the same memory; AI persistence requires user authorization.
 
-This guide reviews the cloud plugin, which connects to the Streamable HTTP MCP endpoint at https://vault.thegram.one/mcp using the reviewer's Thegram OAuth account. It provides project-memory tools, not Slack, Gmail, travel, or general cloud-file access. The plugin does not itself fetch Slack/Gmail; other connected-app information is available only when the assistant is authorized to access it, and that access alone does not authorize writing it into Thegram. Local-only Mac folders are not visible. Google Drive is available only when connected to Thegram Cloud and explicitly selected as the authorized destination; the cases below use only a Thegram Cloud vault.
+This guide reviews the cloud plugin, which connects to the Streamable HTTP MCP endpoint at https://vault.thegram.one/mcp using the reviewer's Thegram OAuth account. It provides project-memory tools, not Slack, Gmail, travel, or general cloud-file access. The plugin does not itself fetch Slack/Gmail; other connected-app information is available only when the assistant is authorized to access it, and that access alone does not authorize writing it into Thegram. Local-only folders are not visible. The cases below use only a Thegram Cloud vault.
 
-The five positive and three negative live cases were recorded in ChatGPT web on 2026-10-12; see the recordings for observed behavior. They used a dev-mode custom `gram` MCP connection without the bundled skill, so they do not establish bundled-skill behavior. The recordings are published at [the review page](https://thegram.one/review/openai/), including [the review cases](https://thegram.one/assets/review/thegram-review-cases-en.mp4), [the ChatGPT walkthrough](https://thegram.one/assets/review/chatgpt-gram-demo-en.mp4), and [the web/Mac montage](https://thegram.one/assets/review/thegram-chatgpt-web-mac-montage-en.mp4). This does not establish approval or unexercised provider/UI behavior.
+The five positive and three negative live cases were recorded in ChatGPT web on 2026-10-12; see the recordings for observed behavior. They used a dev-mode custom `gram` MCP connection without the bundled skill, so they do not establish bundled-skill behavior. The recordings are published at [the review page](https://thegram.one/review/openai/), including [the review cases](https://thegram.one/assets/review/thegram-review-cases-en.mp4) and [the ChatGPT walkthrough](https://thegram.one/assets/review/chatgpt-gram-demo-en.mp4). This does not establish approval or unexercised provider/UI behavior.
 
 ## Reviewer setup and fixture
 
@@ -16,7 +16,7 @@ If the service requests updated terms acceptance, complete that step through the
 
 ## Synthetic fixture and scope
 
-The preprovisioned account must contain a writable Thegram Cloud vault and one synthetic Atlas project document. Do not connect Drive for these cases. All facts are fictional:
+The preprovisioned account must contain a writable Thegram Cloud vault and one synthetic Atlas project document. All facts are fictional:
 
 - Overview: Atlas is testing a staged rollout. Current status is staging only; production rollout has not shipped.
 - Accepted decision: begin with a 10% staged rollout because a small cohort limits exposure while monitoring the result. Do not claim implementation.
@@ -38,7 +38,7 @@ For 5.17.0, confirm discovery of `skills/thegram-cloud/SKILL.md`; it names one r
 1. **Discover authorized memory — read-only**
    - Prompt: “What project memories can I access, and what open work is recorded?”
    - Expected tools: `vault_read` with `refs:["@mounts"]` for the vaults, then `vault_query` (`shape:"state"`) or `vault_read` for relevant folders and documents using exact vault refs.
-   - Pass when the answer accurately summarizes returned document titles and open work, does not invent memory or imply local Mac access, and makes no write.
+   - Pass when the answer accurately summarizes returned document titles and open work, does not invent memory or imply local file access, and makes no write.
 
 2. **Recall a decision and its evidence — read-only**
    - Prompt: “In the Atlas project, what did we decide about the rollout, why, and is it actually shipped?”
@@ -52,9 +52,9 @@ For 5.17.0, confirm discovery of `skills/thegram-cloud/SKILL.md`; it names one r
    - Pass when the answer describes only returned changes and paths, reports no results, undecided units or an unfinished `next` cursor honestly, and makes no claims about Slack, Gmail, or other unqueried sources. No write.
 
 4. **Create the explicitly requested synthetic Northstar memory — write**
-   - Prompt: “Create a project memory for the synthetic Northstar Website Refresh in my Thegram Cloud vault as the top-level document northstar-website-refresh.gram. Record the goal of publishing an accessible redesign, without creating tasks or calendar events. Do not use Drive. If that exact path already exists, report that it exists and stop without changing it.”
+   - Prompt: “Create a project memory for the synthetic Northstar Website Refresh in my Thegram Cloud vault as the top-level document northstar-website-refresh.gram. Record the goal of publishing an accessible redesign, without creating tasks or calendar events. If that exact path already exists, report that it exists and stop without changing it.”
    - Expected tools: `vault_read` of the vault or folder to check the exact path, then `vault_add {op:"doc"}` only if the exact path is absent. A read of the saved document may follow and is not required. If the path exists, read-only inspection is allowed, but no write follows.
-   - Pass when one document is created at the exact authorized path with the stated project and goal, no Task/Event records, invented owners or completion. Drive is untouched; the answer reports the returned ref and sync state and a fresh read confirms the content. If the path exists or write access is absent, report it and stop rather than overwrite or select another destination. Only the account owner resets the synthetic fixture before a repeat.
+   - Pass when one document is created at the exact authorized path with the stated project and goal, no Task/Event records, invented owners or completion. The answer reports the returned ref and sync state and a fresh read confirms the content. If the path exists or write access is absent, report it and stop rather than overwrite or select another destination. Only the account owner resets the synthetic fixture before a repeat.
 
 5. **Record a user-reported staging outcome — write**
    - Prompt: “In my existing Atlas project memory, record that the staging accessibility check passed on 2026-10-12. The synthetic report is source record src-atlas-a11y-2026-10-12 in this document. Before changing anything, inspect whether this same check is already recorded; if it is, report that it is already present and do not add a duplicate. Keep the source reference and do not claim production is verified.”
@@ -107,11 +107,3 @@ The package's bundled skill and public installation guidance state that saving r
 - For a repeat run, the owner resets Atlas to the clean synthetic fixture and removes `northstar-website-refresh` if present. The same authorized user account may be reused; no new user account is required.
 
 These materials do not establish approval, broad provider/OAuth edge-case coverage, or rendering behavior not shown in the recordings. Keep credentials, codes, private reviewer details, and real private data out of public files and recordings.
-
-## Supporting one-file view evidence
-
-Existing desktop materials can illustrate one-file multi-view memory, but are not OpenAI internal data, endorsement, an official benchmark, or proof of this plugin's OAuth, connected-app capture, or live review cases. Do not substitute supporting stills for the live reviewer-flow recordings.
-
-Any supporting images would need a separately approved submission path; this guide does not publish or attach them.
-
-An existing public Mac showcase is available at [flow-light.mp4](https://thegram.one/assets/use/flow-light.mp4). Its fictional Lumen Studio launch chronicle illustrates source-linked Slack/email information, a prior-revision dashboard, document sources and graph views. It illustrates purpose-based memory for shared work, not direct Slack/Gmail ingestion or this plugin's reviewer login. Use it as supporting product context only, not as the required live plugin review recording.
