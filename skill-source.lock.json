@@ -2,11 +2,11 @@
   "source": {
     "repository": "thegram-one/thegram-vault",
     "path": "rust/vaultd/crates/mcp/src/skills/thegram-cloud/SKILL.md",
-    "commit": "4204b946578e3ae4d2bc5eb18eb92412bc510240",
-    "sha256": "189967ad6e4cf5e5906f4a62f6ab1f0a3093512d4b23119a03f0427e43ae5368"
+    "commit": "7960e9fba183be537bc8e5bec278a2c93358d498",
+    "sha256": "b411bcbc2e100e85e8c3be18cfa935d1c3bbc55b0a64d20ba74febdf10f81f8e"
   },
   "files": {
-    "SKILL.md": "189967ad6e4cf5e5906f4a62f6ab1f0a3093512d4b23119a03f0427e43ae5368",
-    "WORK.md": "47959e20baaaef8ca6b653ab73cf8e867bae9561ffb89b025eb5ac64ad5ba4d0"
+    "SKILL.md": "b411bcbc2e100e85e8c3be18cfa935d1c3bbc55b0a64d20ba74febdf10f81f8e",
+    "WORK.md": "d6614e653b0214d09cde2620cd585e5e310d861a8e929c2919f373ca3fefd599"
   }
 }
