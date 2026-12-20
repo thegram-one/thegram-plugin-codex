@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README host table lists Gemini (custom app, OAuth). No plugin, skill or permission changes.
+
 ## 5.18.0 — 2026-12-20
 
 - Released together with the Claude, API-key and Gemini plugins. README, the listing's release notes and the review guides describe the lighter save path and a task closed on its status; the release notes keep 5.15.0 onward. No changes to plugin identity, endpoint, permissions or credentials.

@@ -12,6 +12,7 @@ Thegram publishes three plugin repositories. Each carries only what its host loa
 | --- | --- | --- |
 | Claude: claude.ai, Claude desktop, Claude Code, the Claude directory | https://github.com/thegram-one/thegram-plugin | OAuth |
 | Codex and ChatGPT (this repository) | https://github.com/thegram-one/thegram-plugin-codex | OAuth |
+| Gemini (custom app) | https://github.com/thegram-one/thegram-plugin-gemini | OAuth |
 | Coding agents and services that use a scoped API key: Claude Code, Codex, OpenCode, OMP, backends | https://github.com/thegram-one/thegram-plugin-api | API key |
 
 Before 4.7.4 one repository (`thegram-one/thegram-plugin`) held all three. The Claude directory scans a repository root and refuses packaging scripts and tests, so the Claude plugin now stays alone in that repository and this one holds the Codex and ChatGPT package together with the packaging tools and tests.
