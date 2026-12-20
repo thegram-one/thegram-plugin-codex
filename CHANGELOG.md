@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 5.18.0 — 2026-12-20
 
+- Released together with the Claude, API-key and Gemini plugins. README, the listing's release notes and the review guides describe the lighter save path and a task closed on its status; the release notes keep 5.15.0 onward. No changes to plugin identity, endpoint, permissions or credentials.
 - Skill: copied from `thegram-vault` 7209be2d (`SKILL.md` 4e489246…, `WORK.md` 60d83df0…). `SKILL.md`: before the first document or records write, read `@guide/write` once, in the same call as the document, in place of `@guide/types` and `@guide/body` (they hold the detail); a write's receipt is what was stored, so read back only what a warning names; read `WORK.md` to take up or close a task. `WORK.md`: read `## Handoff` with the task and close both in one edit.
 - `plugin.json` descriptions, README and the review guides no longer mention Thegram AI, Google Drive, a Mac or the desktop app, and the Mac montage video and Mac showcase sections are dropped. No tool, skill or permission changes.
 - Skill: copied from `thegram-vault` 7960e9fb (`SKILL.md` b411bcbc…, `WORK.md` d6614e65…). `WORK.md` follows the zero-human server: a finished task closes on its status alone (no `evidence` record required, no verifier, no `unverified_evidence` exception in `blocked_by`; an evidence record is optional, for the next reader); a task with no owner is in the agent pool; a missing credential, spend or term becomes a task owned by an agent instead of a question to a person; merging or deploying follows the instruction or earlier policy; comments mention nobody. `SKILL.md`: a `curate_pending` item an agent cannot judge is dismissed with the reason, so the next reader does not take it up again.
