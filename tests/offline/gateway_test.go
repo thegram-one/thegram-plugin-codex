@@ -11,8 +11,6 @@ import (
 	"testing"
 )
 
-// The runner copies this test alongside the actual cloud gateway source. All
-// mounts, storage and failures here are synthetic and confined to t.TempDir().
 type offlineStore struct {
 	root, id    string
 	remote      map[string][]byte
@@ -92,7 +90,6 @@ func (h *offlineHarness) call(tool string, args map[string]any) map[string]any {
 	if err != nil {
 		h.t.Fatalf("%s: %v", tool, err)
 	}
-	// Mirror JSON-RPC encoding so direct gateway results have the public shapes.
 	result = cloneMap(result)
 	if doc, ok := result["doc"].(map[string]any); ok {
 		h.doc = doc

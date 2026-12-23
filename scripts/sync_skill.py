@@ -18,7 +18,6 @@ def git(source: Path, *args: str) -> str:
 
 
 def sync(source: Path, root: Path) -> dict:
-    # The skill is SKILL.md and the reference files it names beside it (WORK.md), all taken from the one source directory.
     source_dir = (source / SKILL_SOURCE_PATH).parent
     relative_dir = str(Path(SKILL_SOURCE_PATH).parent)
     names = sorted(entry.name for entry in source_dir.iterdir() if entry.is_file() and entry.suffix == ".md")

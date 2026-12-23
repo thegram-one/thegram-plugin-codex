@@ -1,5 +1,4 @@
 #!/bin/sh
-# Run the real cloud gateway/Core against synthetic, temporary storage only.
 set -eu
 
 : "${THEGRAM_VAULT_SOURCE:?Set THEGRAM_VAULT_SOURCE to a checkout of thegram-vault}"
