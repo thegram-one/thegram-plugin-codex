@@ -46,7 +46,7 @@ The portable ZIP follows the Agent Plugins fixed-location layout: `plugin.json`,
 
 Thegram vaults are visible only when allowed by the current connection. Use the exact refs the tools return; reuse the established document instead of inventing a path, copying between mounts or redirecting a failed save. Local-only folders are not visible to the cloud server.
 
-Each agent has its own access scope. Owning another vault does not automatically expose it to that agent. Manage grants and disconnect agents in **Settings > Connected agents** at https://vault.thegram.one/settings/agents. A writable connection still requires user authorization before saving.
+A new agent starts with your shared permissions, which allow every vault you have, new ones included, until you narrow them. It never does more than your own role, your organization and the document's owner allow. Manage grants and disconnect agents in **Settings > Connected agents** at https://vault.thegram.one/settings/agents. A writable connection still requires user authorization before saving.
 
 `AGENT_SCOPE_DENIED` is a tool error, not an empty result or a successful save. Stop the denied operation, explain the blocked scope and give the settings URL. Do not retry unchanged, switch credentials or destinations, or claim success. After an authorized scope change, rediscover mounts and use fresh revision/hash before an authorized retry.
 
