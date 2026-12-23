@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.20.0 — 2026-12-23
+
+- Skill: copied from `thegram-vault` 8137b496 (#1036; `SKILL.md` 481a953a…, `WORK.md` 736a6b3a…). `WORK.md`: a task is work one run can take and close on its own, and what a run does itself in one go is lines of the task's `steps`. Setting a task `active` needs no `base_revision` and holds it for two hours, extended by every call; `E_TASK_HELD` says another run has it. One edit closes it, with no evidence, handoff or comment. A missing credential, spend or term is a `blocker` record instead of a task, and work that repeats is written as a skill. `SKILL.md`: a record with `standing: doubted` is corrected or confirmed by the work that uses it; there is no queue to settle.
+- Released together with the API-key plugin. The Claude plugin (5.18.1, its own bundled skill) and the Gemini registration (5.18.0) have nothing to ship for this change and keep their versions. No changes to plugin identity, endpoint, permissions or credentials.
+
 ## 5.19.0 — 2026-12-20
 
 - Skill: copied from `thegram-vault` 26a7fe64 (#987; `SKILL.md` 10e8afce…, `WORK.md` 60d83df0… unchanged). A note or an edit needs no guide; `@guide/write` is read only before the first document or records add. A task the person calls done is set `completed`, nothing more; a handoff and a report belong to a task the agent took up. The server now carries its write rules in the `vault_add` and `vault_change` descriptions instead of its instructions.
