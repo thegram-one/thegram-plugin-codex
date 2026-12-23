@@ -183,8 +183,6 @@ def validate_skill_files(files: dict[str, bytes], routes: list[str], *, owned_on
     owned = []
     identities: dict[str, str] = {}
     for name in names:
-        # Private unrelated skills belong to the original download. Do not impose
-        # our authoring format on them, but detect duplicate owned identities.
         if owned_only and name != SKILL_ROOT + "/SKILL.md":
             try:
                 meta = frontmatter(files[name], name)
@@ -255,10 +253,6 @@ def local_tree(root: Path, prefix: str) -> dict[str, bytes]:
 def no_credentials(value: object, path: str) -> None:
     if isinstance(value, dict):
         for key, child in value.items():
-            # The shipped semantic oracle maps stable entity IDs to record types.
-            # An ID such as know-token-expiry is data, not a credential field.
-            # Keep this exception confined to that exact type-valued fixture map;
-            # credential fields elsewhere (including inside records) still fail.
             type_map = path.endswith("/references/classification.json.cases.expect.additions")
             entity_type = isinstance(child, str) and child in {"knowledge", "decision", "task", "component", "source", "evidence", "risk", "blocker", "metric", "artifact", "event"}
             entity_id = re.fullmatch(r"(?:know|dec|task|cmp|src|evd|risk|blk|met|art|ev)-[a-z0-9-]+", key)
@@ -313,8 +307,6 @@ def validate_public(files: dict[str, bytes], expected_version: str | None = None
     version = check_version(manifest.get("version"))
     if expected_version is not None and version != expected_version:
         raise PackageError(f"Version {version} does not match expected {expected_version}")
-    # Agent Plugins 1.0 loads skills/ and mcp.json at fixed paths. No private
-    # .codex-plugin fields are injected into the portable root manifest.
     validate_skill_files(files, ["skills"])
     server = public_server(files, "mcp.json")
     if server != {"type": "streamable-http", "url": "https://vault.thegram.one/mcp"}:
@@ -370,8 +362,6 @@ def write_archive(files: dict[str, bytes], output: Path, source: Path | None = N
     if output.exists() or output.is_symlink():
         raise PackageError(f"Output already exists; choose a new path: {output}")
     output.parent.mkdir(parents=True, exist_ok=True)
-    # Create the final path exclusively only after a complete validated ZIP is
-    # ready. A failure never truncates an existing archive or leaks a partial one.
     descriptor, temporary = tempfile.mkstemp(prefix=".thegram-package-", suffix=".zip", dir=output.parent)
     os.close(descriptor)
     try:
@@ -421,9 +411,6 @@ def update_private(source: Path, version: str, output: Path, root: Path) -> Path
     if not isinstance(manifest.get("name"), str) or not manifest["name"].strip():
         raise PackageError("Private plugin must retain an existing nonempty identity")
     routes = skill_routes(manifest)
-    # Replace the canonical owned folder, removing stale reference files rather
-    # than nesting one copied folder inside another. Also remove an older route
-    # whose skill frontmatter explicitly identifies this same owned skill.
     owned_roots = {SKILL_ROOT}
     if any(name == SKILL_ROOT or name.startswith(SKILL_ROOT + "/") for name in metadata):
         canonical_skill = SKILL_ROOT + "/SKILL.md"
@@ -447,9 +434,6 @@ def update_private(source: Path, version: str, output: Path, root: Path) -> Path
         if any(name == owned or name.startswith(owned + "/") for owned in owned_roots):
             del metadata[name]
     files.update(local_tree(root, SKILL_ROOT))
-    # Preserve route spelling, ordering and string form whenever its directory
-    # already discovers the new skill. A direct obsolete owned route is removed;
-    # parent directories with unrelated skills stay exactly as supplied.
     original = manifest.get("skills", [])
     original_list = [original] if isinstance(original, str) else list(original)
     kept = [route for route, normalized in zip(original_list, routes)

@@ -1,7 +1,4 @@
 #!/bin/sh
-# Overlay the bundled skill onto a private ChatGPT custom-MCP plugin download.
-# Keeps the downloaded plugin's identity, bindings, credentials and settings.
-# Usage: scripts/chatgpt-package.sh <downloaded plugin.zip> <version> [out.zip]
 set -eu
 if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
     echo "Usage: $0 <downloaded plugin.zip> <version> [out.zip]" >&2

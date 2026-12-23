@@ -66,8 +66,6 @@ class PackagingTests(unittest.TestCase):
         return path
 
     def private_files(self, skills="./skills/"):
-        # These are fake values. They prove byte/field preservation without
-        # reading a real user's downloaded plugin or credentials.
         manifest = {
             "name": "private-original-id", "version": "1.0.0",
             "description": "Original private description", "author": {"name": "Original owner"},
