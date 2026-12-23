@@ -10,33 +10,24 @@ Thegram publishes three plugin repositories. Each carries only what its host loa
 
 | Host | Repository | Sign-in |
 | --- | --- | --- |
-| Claude: claude.ai, Claude desktop, Claude Code, the Claude directory | https://github.com/thegram-one/thegram-plugin | OAuth |
-| Codex and ChatGPT (this repository) | https://github.com/thegram-one/thegram-plugin-codex | OAuth |
+| Claude: claude.ai, Claude desktop, the Claude directory | https://github.com/thegram-one/thegram-plugin | OAuth |
+| ChatGPT (this repository) | https://github.com/thegram-one/thegram-plugin-codex | OAuth |
 | Gemini (custom app) | https://github.com/thegram-one/thegram-plugin-gemini | OAuth |
-| Coding agents and services that use a scoped API key: Claude Code, Codex, OpenCode, OMP, backends | https://github.com/thegram-one/thegram-plugin-api | API key |
+| Claude Code, Codex, OMP, OpenCode, Pi, Hermes and services | https://github.com/thegram-one/thegram-plugin-api | API key |
 
 Before 4.7.4 one repository (`thegram-one/thegram-plugin`) held all three. The Claude directory scans a repository root and refuses packaging scripts and tests, so the Claude plugin now stays alone in that repository and this one holds the Codex and ChatGPT package together with the packaging tools and tests.
 
-## Install on Codex
+## Install and update on Codex
 
-This repository is a Codex marketplace (`.agents/plugins/marketplace.json`). In the Codex CLI:
-
-```sh
-codex plugin marketplace add thegram-one/thegram-plugin-codex
-codex plugin add thegram-cloud@thegram-cloud
-codex mcp login thegram
-```
-
-The plugin brings the skill (`thegram-cloud:thegram-cloud`) and the remote `thegram` MCP server; `codex mcp login thegram` signs in with your Thegram account through OAuth in the browser. Installing the plugin alone does not authorize access to your data. In the Codex app, add the same marketplace from the Plugins directory. Update with `codex plugin marketplace upgrade thegram-cloud`.
-
-If you added this marketplace from `thegram-one/thegram-plugin` before 4.7.4, switch the source once; the plugin identity and the OAuth login stay the same:
+Codex connects the same way as Claude Code, OMP, OpenCode, Pi and Hermes: with the Thegram program. The same command installs it and updates it.
 
 ```sh
-codex plugin marketplace remove thegram-cloud
-codex plugin marketplace add thegram-one/thegram-plugin-codex
+brew update && brew install thegram-one/tap/thegram && thegram setup
 ```
 
-To sign in with a scoped API key instead of OAuth, use the API plugin: https://github.com/thegram-one/thegram-plugin-api.
+Without Homebrew: `npx -y thegram@latest`. Without either: `curl -fsSL https://ota.thegram.one/cli/install.sh | sh`. The first time, it asks for an API key, which you create at https://vault.thegram.one/settings/ai-connect. Mark Codex in the list; the program removes this plugin and its marketplace when they are installed, because two connections give Codex two sets of the same tools. Then start a new session and approve the hooks once in `/hooks`. Details: https://docs.thegram.one/guides/local-setup/.
+
+This repository stays a Codex marketplace (`.agents/plugins/marketplace.json`) for installations made earlier.
 
 ## Install in ChatGPT and other Agent Plugins hosts
 
