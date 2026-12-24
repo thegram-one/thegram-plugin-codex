@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.20.1 — 2026-12-24
+
+- Skill: copied from `thegram-vault` 2c941f17 (#1056; `SKILL.md` 481a953a… unchanged, `WORK.md` 568bd527…). `WORK.md`: a skill is chosen from the list of all skills by what it is for, not by a search for words, so it is found whatever words or language the request is in.
+- Released together with the API-key plugin. The Claude plugin and the Gemini registration have nothing to ship for this change and keep their versions. No changes to plugin identity, endpoint, permissions or credentials.
+
 ## 5.20.0 — 2026-12-23
 
 - Skill: copied from `thegram-vault` 8137b496 (#1036; `SKILL.md` 481a953a…, `WORK.md` 736a6b3a…). `WORK.md`: a task is work one run can take and close on its own, and what a run does itself in one go is lines of the task's `steps`. Setting a task `active` needs no `base_revision` and holds it for two hours, extended by every call; `E_TASK_HELD` says another run has it. One edit closes it, with no evidence, handoff or comment. A missing credential, spend or term is a `blocker` record instead of a task, and work that repeats is written as a skill. `SKILL.md`: a record with `standing: doubted` is corrected or confirmed by the work that uses it; there is no queue to settle.
