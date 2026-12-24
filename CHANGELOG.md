@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.20.2 — 2026-12-24
+
+- Skill: copied from `thegram-vault` 7e60b073 (#1068; `SKILL.md` 6e94ce3e…, `WORK.md` 303b9af4…). A new document goes to a personal or a team vault by whose work it is, then into the folder that holds documents of the same kind; a new folder is made only when none fits. `@guide/write` is read before the path is chosen.
+- Released together with the API-key plugin. The Claude plugin and the Gemini registration have nothing to ship for this change and keep their versions. No changes to plugin identity, endpoint, permissions or credentials.
+
 ## 5.20.1 — 2026-12-24
 
 - Skill: copied from `thegram-vault` 2c941f17 (#1056; `SKILL.md` 481a953a… unchanged, `WORK.md` 568bd527…). `WORK.md`: a skill is chosen from the list of all skills by what it is for, not by a search for words, so it is found whatever words or language the request is in.
