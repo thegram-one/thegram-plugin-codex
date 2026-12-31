@@ -2,8 +2,8 @@
 
 ## 5.21.0 — 2026-12-31
 
-- Thegram has one tool now, `vault_drive`: the vaults as a drive, used with commands such as `ls`, `cat`, `search` and `cat > file`. The skill, copied from `thegram-vault`, and the review scenarios name its commands instead of the old tools. An uploaded Word, Excel or PDF file can be changed as it is.
-- Released together with the API-key and Claude plugins. No changes to plugin identity, endpoint, permissions or credentials.
+- Thegram has one tool now, `vault_drive`: the vaults as a drive, used with commands such as `ls`, `cat`, `search` and `cat > file`. The skill, copied from `thegram-vault`, and the review scenarios name its commands instead of the old tools. A document is read by its sections, an uploaded Word, Excel or PDF file can be changed as it is, and a file of any other kind but video is shared with `upload` and `download`.
+- The Thegram CLI and the plugins for Claude, ChatGPT and Gemini have one version from here on, and are released together. No changes to plugin identity, endpoint, permissions or credentials.
 
 ## 5.20.2 — 2026-12-24
 
