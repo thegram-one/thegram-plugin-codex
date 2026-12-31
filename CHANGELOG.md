@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.21.0 — 2026-12-31
+
+- Thegram has one tool now, `vault_drive`: the vaults as a drive, used with commands such as `ls`, `cat`, `search` and `cat > file`. The skill, copied from `thegram-vault`, and the review scenarios name its commands instead of the old tools. An uploaded Word, Excel or PDF file can be changed as it is.
+- Released together with the API-key and Claude plugins. No changes to plugin identity, endpoint, permissions or credentials.
+
 ## 5.20.2 — 2026-12-24
 
 - Skill: copied from `thegram-vault` 7e60b073 (#1068; `SKILL.md` 6e94ce3e…, `WORK.md` 303b9af4…). A new document goes to a personal or a team vault by whose work it is, then into the folder that holds documents of the same kind; a new folder is made only when none fits. `@guide/write` is read before the path is chosen.
