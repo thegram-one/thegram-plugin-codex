@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.21.1 — 2026-12-31
+
+- GramHub is gone: the listing no longer names its data. No changes to plugin identity, endpoint, permissions or credentials.
+
 ## 5.21.0 — 2026-12-31
 
 - Thegram has one tool now, `vault_drive`: the vaults as a drive, used with commands such as `ls`, `cat`, `search` and `cat > file`. The skill, copied from `thegram-vault`, and the review scenarios name its commands instead of the old tools. A document is read by its sections, an uploaded Word, Excel or PDF file can be changed as it is, and a file of any other kind but video is shared with `upload` and `download`.
