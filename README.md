@@ -1,8 +1,12 @@
 # Thegram Cloud for Codex and ChatGPT
 
-Thegram is the AI knowledge base for enterprise AX: it turns scattered documents and decisions into linked goals, decisions, requirements, evidence and sources that people, ChatGPT and Codex read as one record. Every answer can end with the documents it rests on, and every change is kept as history. This plugin pairs the Thegram remote MCP connector with one skill: ask Codex or ChatGPT to find an earlier decision, list the open risks of a project, count records exactly, or remember what you tell it to keep.
+Thegram is a shared drive of knowledge for you and your teams: documents and the decisions, requirements, failures and events recorded in them, skills, and files of any kind but video. Every change is kept as history, and an answer names the document it rests on.
 
-Version 5.22.0 keeps the existing connection settings. Thegram has two tools, the vaults as a drive used with a command line: `drive_read` looks and changes nothing (`ls`, `cat`, `search`, `records` and more), `drive_write` changes (`cat > file`, `sed -i`, `note` and more). Each tool's description names all of its commands. The skill, copied from the Thegram MCP server, routes each request to a command; before the first document it reads one short guide, `/guide/write.md`, which also says where a new document goes, and it reads `WORK.md` only for a task you asked for or gave. Asked to register your own to-do or appointment, the assistant files it with one `note` command as a task you own or an event at its time, which your Thegram home and schedule show. No additional access or sign-in is required.
+This plugin pairs the Thegram remote MCP connector with one skill. Ask ChatGPT or Codex to find an earlier decision and its reason, list the requirements of a project, read an uploaded file, or save what you tell it to keep.
+
+Version 5.23.0 keeps the existing connection settings. Thegram has two tools for the shared drive, each used with a command line: `drive_read` looks and changes nothing (`ls`, `cat`, `search`, `records` and more), `drive_write` changes (`cat > file`, `sed -i`, `note` and more). Each tool's description names its commands. The skill, copied from the Thegram MCP server, says which command does what; the form of a new document and where it goes are in one short guide, `/guide/write.md`. An appointment you ask for is stored with `note --event` as an event at its time. No additional access or sign-in is required.
+
+The skills in `/skills` are the ones you chose to have: your own, and a shared one you added on the web. A newer version of a shared skill is taken on the web; no assistant and no plugin does that.
 
 ## One plugin per host
 
@@ -31,19 +35,19 @@ This repository stays a Codex marketplace (`.agents/plugins/marketplace.json`) f
 
 ## Install in ChatGPT and other Agent Plugins hosts
 
-The portable ZIP follows the Agent Plugins fixed-location layout: `plugin.json`, `mcp.json`, `skills/thegram-cloud/` (`SKILL.md` and `WORK.md`), `assets/`, `LICENSE` and `NOTICE`. Download the latest from https://thegram.one/download/latest/thegram-cloud.zip. A custom MCP connection supplies tools; it does not install the skill. An existing private, App-backed ChatGPT plugin keeps its App binding, interface and connection: overlay only the skill with `scripts/chatgpt-package.sh` (see below) and never replace it with the portable ZIP.
+The portable ZIP follows the Agent Plugins fixed-location layout: `plugin.json`, `mcp.json`, `skills/thegram-cloud/SKILL.md`, `assets/`, `LICENSE` and `NOTICE`. Download the latest from https://thegram.one/download/latest/thegram-cloud.zip. A custom MCP connection supplies tools; it does not install the skill. An existing private, App-backed ChatGPT plugin keeps its App binding, interface and connection: overlay only the skill with `scripts/chatgpt-package.sh` (see below) and never replace it with the portable ZIP.
 
 ## Storage and access
 
 Thegram vaults are visible only when allowed by the current connection. Use the exact refs the tools return; reuse the established document instead of inventing a path, copying between mounts or redirecting a failed save. Local-only folders are not visible to the cloud server.
 
-A new agent starts with your shared permissions, which allow every vault you have, new ones included, until you narrow them. It never does more than your own role, your organization and the document's owner allow. Manage grants and disconnect agents in **Settings > Connected agents** at https://vault.thegram.one/settings/agents. A writable connection still requires user authorization before saving.
+A new agent starts with your shared permissions, which allow every vault you have, new ones included, until you narrow them. It never does more than your own role, your organization and the document's owner allow. Manage grants and disconnect agents in **Settings > AI connections** at https://vault.thegram.one/settings/agents. A writable connection still requires user authorization before saving.
 
 `AGENT_SCOPE_DENIED` is a tool error, not an empty result or a successful save. Stop the denied operation, explain the blocked scope and give the settings URL. Do not retry unchanged, switch credentials or destinations, or claim success. After an authorized scope change, rediscover mounts and use fresh revision/hash before an authorized retry.
 
 ## Data and permissions
 
-Memory requests go to `https://vault.thegram.one/mcp`. Requests can contain structured queries and search words, selected document and record identifiers, and content and source references the user authorizes the assistant to save. The server returns the authorized vault data requested through that connection. OAuth sign-in follows the server's advertised authentication flow.
+Requests go to `https://vault.thegram.one/mcp`. Requests can contain structured queries and search words, selected document and record identifiers, and content and source references the user authorizes the assistant to save. The server returns the authorized vault data requested through that connection. OAuth sign-in follows the server's advertised authentication flow.
 
 The plugin itself does not fetch Slack, Gmail or unrelated connected-app data. Reading another source does not authorize copying it into Thegram. Retrieval and drafts stay read-only. Writes stay within the approved purpose and destination. A save is reported with the ref and the sync state the server returned, and a queued write is not reported as saved. Search ranking is not guaranteed.
 
@@ -56,7 +60,7 @@ No local MCP command, lifecycle hook or automatic package installation is declar
 
 ## Shared workflow provenance
 
-The skill is written once, in the Thegram MCP server (`thegram-vault`, `rust/vaultd/crates/mcp/src/skills/thegram-cloud/SKILL.md`), which sends it to Claude; this repository and the API plugin carry the same files (`SKILL.md` and `WORK.md`) byte for byte, and the Claude plugin carries no copy. `skill-source.lock.json` records the thegram-vault commit the file was copied at, its SHA256 and the SHA256 of each file in the skill tree. `scripts/sync_skill.py --check` (run by CI) verifies the copy against the lock offline; `scripts/skill-copies.sh check` in thegram-vault compares it with the source on every skill change and nightly.
+The skill is written once, in the Thegram MCP server (`thegram-vault`, `rust/vaultd/crates/mcp/src/skills/thegram-cloud/SKILL.md`), which sends it to Claude; this repository and the API plugin carry the same file byte for byte, and the Claude plugin has a text of its own. `skill-source.lock.json` records the thegram-vault commit the file was copied at, its SHA256 and the SHA256 of each file in the skill tree. `scripts/sync_skill.py --check` (run by CI) verifies the copy against the lock offline; `scripts/skill-copies.sh check` in thegram-vault compares it with the source on every skill change and nightly.
 
 To take a later version of the skill, from a thegram-vault checkout with the change committed:
 
@@ -94,7 +98,7 @@ To release, bump `plugin.json` and the CHANGELOG, merge, then `git tag v<version
 
 ## Review materials
 
-The English [reviewer guide](review/reviewer-guide.md) defines five positive and three negative memory scenarios. The [demo script](review/demo-script.md) distinguishes the recordings from future bundled-package runs. Published recordings at https://thegram.one/review/openai/ used a dev-mode custom MCP connection; they do not prove that the 4.8.2 bundled skill ran in ChatGPT or Codex. Reviewer credentials belong only in the provider's private review channel, never in this repository or recordings.
+The English [reviewer guide](review/reviewer-guide.md) defines ten positive and five negative scenarios, the same as the test cases in `plugin.json`. The [demo script](review/demo-script.md) says what the published recordings show and how to record the current scenarios. Published recordings at https://thegram.one/review/openai/ used a dev-mode custom MCP connection; they do not prove that the 4.8.2 bundled skill ran in ChatGPT or Codex. Reviewer credentials belong only in the provider's private review channel, never in this repository or recordings.
 
 Follow [CHANGELOG.md](CHANGELOG.md). Publishing a package does not deploy the server or change OAuth scopes or credentials.
 
