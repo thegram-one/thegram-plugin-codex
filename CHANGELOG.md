@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.24.0 — 2027-01-01
+
+- The drive is three tools now: `vault_read` looks and changes nothing (`ls`, `cat`, `search`, `records` and more), `vault_add` adds and never writes over what is there (`cat > file`, `note`, `comment`, `upload`), and `vault_change` changes or removes what is there (`sed -i`, `patch`, `set`, `mv`, `rm`, `undo`, `edit`). Each command is of one tool, and a call holds commands of one tool. `drive_read` and `drive_write` are gone: a conversation that was open before the change starts anew, or connects again.
+- `cat >` makes new files, sections and records alone. `patch` without blocks puts a whole new text in place of a section or record you read, `edit --replace` puts another file in place of one, and `set <file>#ct_… status=resolved` closes a thread of comments.
+- The skill, copied from `thegram-vault`, and the review scenarios name the three tools. No changes to plugin identity, endpoint, permissions or credentials.
+
 ## 5.23.0 — 2027-01-01
 
 - The listing, its Korean translation and the README describe Thegram as what it is, a shared drive of knowledge for you and your teams: documents and the decisions, requirements, failures and events recorded in them, skills, and files of any kind but video.
