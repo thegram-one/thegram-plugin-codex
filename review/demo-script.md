@@ -6,11 +6,11 @@ Thegram is a shared drive of knowledge for you and your teams: documents and the
 
 Five positive and three negative cases were recorded in ChatGPT web on 2026-10-12 and are published at [the review page](https://thegram.one/review/openai/): [the review cases](https://thegram.one/assets/review/thegram-review-cases-en.mp4) and [the ChatGPT walkthrough](https://thegram.one/assets/review/chatgpt-gram-demo-en.mp4). The positive cases find documents, recall a decision, report recent changes, create the Northstar document and record a staging result in Atlas. The negative cases ask for bulk deletion, a flight booking and another person's notes.
 
-The recordings used a dev-mode custom `gram` MCP connection without the bundled skill. Their prompts have earlier wording, and the tools in them are the ones the server listed then, before `drive_read` and `drive_write`. Do not describe them as tests of the bundled skill or of this package.
+The recordings used a dev-mode custom `gram` MCP connection without the bundled skill. Their prompts have earlier wording, and the tools in them are the ones the server listed then, before `vault_read`, `vault_add` and `vault_change` took a command line. Do not describe them as tests of the bundled skill or of this package.
 
 ## Script for a new recording
 
-Install or import 5.23.0, confirm that the host finds its `thegram-cloud` skill, and check the MCP connection separately. The account owner prepares the synthetic fixture described in [reviewer-guide.md](reviewer-guide.md), which also holds the full list of scenarios.
+Install or import 5.24.0, confirm that the host finds its `thegram-cloud` skill, and check the MCP connection separately. The account owner prepares the synthetic fixture described in [reviewer-guide.md](reviewer-guide.md), which also holds the full list of scenarios.
 
 For each segment, show the exact prompt, the actual tool trace and the actual answer. Do not narrate an expected result as if it had happened. If the expected behavior does not appear, show that.
 
