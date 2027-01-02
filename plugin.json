@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "thegram-cloud",
-  "version": "5.24.0",
+  "version": "5.24.3",
   "description": "Thegram is a shared drive of knowledge for you and your teams: documents and the decisions, requirements, failures and events recorded in them, skills, and files of any kind but video. Every change is kept as history, and an answer names the document it rests on.",
   "author": {
     "name": "Roy Kim",
@@ -151,7 +151,7 @@
         "demo_recording_url": "https://thegram.one/review/openai/"
       },
       "publication": {
-        "release_notes": "5.24.0: The drive is three tools: vault_read looks and changes nothing, vault_add adds and never writes over what is there, vault_change changes or removes what is there. 5.23.0: The listing and the skill describe Thegram as a shared drive of knowledge: documents and the decisions, requirements, failures and events recorded in them, skills, and files of any kind but video. The skill is one file. The assistant has the skills you chose to have: your own, and a shared one you added on the web. 5.21.1: Thegram is a drive now: the assistant lists, reads, searches and writes your vaults with simple commands, answers with fewer tokens, can change an uploaded Word, Excel or PDF file as it is, and keeps files of any other kind but video. 5.20.2: A new document goes to your own or your team's vault by whose work it is, into the folder that fits, and a new folder is made only when none does. No changes to plugin identity, endpoint, permissions or credentials.",
+        "release_notes": "5.24.3: No change of its own; it keeps the one version shared with the CLI. 5.24.0: The drive is three tools: vault_read looks and changes nothing, vault_add adds and never writes over what is there, vault_change changes or removes what is there. 5.23.0: The listing and the skill describe Thegram as a shared drive of knowledge: documents and the decisions, requirements, failures and events recorded in them, skills, and files of any kind but video. The skill is one file. The assistant has the skills you chose to have: your own, and a shared one you added on the web. 5.21.1: Thegram is a drive now: the assistant lists, reads, searches and writes your vaults with simple commands, answers with fewer tokens, can change an uploaded Word, Excel or PDF file as it is, and keeps files of any other kind but video. 5.20.2: A new document goes to your own or your team's vault by whose work it is, into the folder that fits, and a new folder is made only when none does. No changes to plugin identity, endpoint, permissions or credentials.",
         "translations": {
           "ko-KR": {
             "subtitle": "나와 팀이 함께 쓰는 지식 드라이브",
